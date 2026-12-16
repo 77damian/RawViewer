@@ -12,7 +12,7 @@ add_definitions(-DLIBRAW_NODLL)
 
 # Pliki źródłowe LibRaw
 file(GLOB_RECURSE LIBRAW_SOURCES
-    "${CMAKE_CURRENT_SOURCE_DIR}/LibRaw/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/LibRaw/src/*.cpp"
 )
 
 # Wykluczenie plików placeholder (_ph.cpp) - duplikują symbole
@@ -20,11 +20,11 @@ list(FILTER LIBRAW_SOURCES EXCLUDE REGEX ".*_ph\\.cpp$")
 
 add_library(libraw_static STATIC ${LIBRAW_SOURCES})
 target_include_directories(libraw_static PUBLIC
-    "${CMAKE_CURRENT_SOURCE_DIR}/LibRaw"
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/LibRaw"
 )
 
 # ImGui + ImGui-SFML + ImGuiFileDialog
-set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/imgui")
+set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib/imgui")
 set(IMGUI_SOURCES
     ${IMGUI_DIR}/imgui.cpp
     ${IMGUI_DIR}/imgui_draw.cpp
@@ -38,7 +38,7 @@ set(IMGUI_SOURCES
 add_library(imgui_static STATIC ${IMGUI_SOURCES})
 target_include_directories(imgui_static PUBLIC
     ${IMGUI_DIR}
-    "${CMAKE_CURRENT_SOURCE_DIR}/SFML-3.1.0/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/SFML-3.1.0/include"
 )
 target_compile_definitions(imgui_static PUBLIC
     SFML_STATIC
@@ -52,9 +52,9 @@ add_executable(RawViewer
 )
 
 target_include_directories(RawViewer PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/SFML-3.1.0/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/SFML-3.1.0/include"
     ${IMGUI_DIR}
-    "${CMAKE_CURRENT_SOURCE_DIR}/LibRaw"
+    "${CMAKE_CURRENT_SOURCE_DIR}/lib/LibRaw"
 )
 
 target_compile_definitions(RawViewer PRIVATE
@@ -64,7 +64,7 @@ target_compile_definitions(RawViewer PRIVATE
 )
 
 # Ścieżka do bibliotek SFML
-set(SFML_LIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/SFML-3.1.0/build/lib/Debug")
+set(SFML_LIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib/SFML-3.1.0/build/lib/Debug")
 target_link_directories(RawViewer PRIVATE ${SFML_LIB_DIR})
 
 # Linkowanie bibliotek

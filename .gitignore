@@ -1,7 +1,8 @@
 build/
 out/
 cmake-build-*/
-SFML-3.1.0/build/
+lib/SFML-3.1.0/build/
+imgui.ini
 
 *.exe
 *.dll
