@@ -379,15 +379,6 @@ int main() {
                 window.close();
             }
 
-            // Zoom kolkiem myszy
-            if (const auto* wheel = event->getIf<sf::Event::MouseWheelScrolled>()) {
-                if (!io.WantCaptureMouse) {
-                    if (wheel->delta > 0) zoom *= 1.15f;
-                    else if (wheel->delta < 0) zoom /= 1.15f;
-                    zoom = std::clamp(zoom, 0.05f, 30.0f);
-                }
-            }
-
             // Pan myszka (prawy lub srodkowy przycisk)
             if (const auto* btn = event->getIf<sf::Event::MouseButtonPressed>()) {
                 if (!io.WantCaptureMouse &&
@@ -698,6 +689,11 @@ int main() {
                      ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
                      ImGuiWindowFlags_NoMove | ImGuiWindowFlags_HorizontalScrollbar);
         {
+            if (ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) && io.MouseWheel != 0.0f) {
+                if (io.MouseWheel > 0.0f) zoom *= 1.15f;
+                else zoom /= 1.15f;
+                zoom = std::clamp(zoom, 0.05f, 30.0f);
+            }
             if (selectedFileIndex < 0) {
                 ImGui::SetCursorPos(ImVec2(mainAreaW * 0.35f, mainAreaH * 0.45f));
                 ImGui::Text("Wybierz katalog i kliknij zdjecie RAW na gornym pasku.");
